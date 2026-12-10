@@ -104,20 +104,14 @@ class Snake(GameObject):
         )
 
         self.positions.insert(0, new_head)
-        self.last_position = self.positions[-1]
 
         if len(self.positions) > self.length:
-            self.positions.pop()
+            self.last_position = self.positions.pop()
+        else:
+            self.last_position = None
 
     def draw(self):
         """Отрисовывает змейку и стирает её след."""
-        for position in self.positions:
-            rect = pygame.Rect(
-                position,
-                (GRID_SIZE, GRID_SIZE)
-            )
-            pygame.draw.rect(screen, self.body_color, rect)
-
         if self.last_position is not None:
             last_rect = pygame.Rect(
                 self.last_position,
@@ -128,6 +122,13 @@ class Snake(GameObject):
                 BOARD_BACKGROUND_COLOR,
                 last_rect
             )
+
+        for position in self.positions:
+            rect = pygame.Rect(
+                position,
+                (GRID_SIZE, GRID_SIZE)
+            )
+            pygame.draw.rect(screen, self.body_color, rect)
 
     def get_head_position(self):
         """Возвращает координаты головы змейки."""
