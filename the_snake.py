@@ -1,6 +1,6 @@
-
 import random
 import pygame
+
 
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
@@ -21,11 +21,10 @@ RIGHT = (GRID_SIZE, 0)
 
 SPEED = 10
 
+
 pygame.init()
 
-screen = pygame.display.set_mode(
-    (SCREEN_WIDTH, SCREEN_HEIGHT)
-)
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption('Изгиб Питона')
 
 clock = pygame.time.Clock()
@@ -37,10 +36,7 @@ class GameObject:
     def __init__(self, position=None, body_color=None):
         """Инициализирует базовые атрибуты объекта."""
         if position is None:
-            position = (
-                SCREEN_WIDTH // 2,
-                SCREEN_HEIGHT // 2
-            )
+            position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.position = position
         self.body_color = body_color
 
@@ -61,15 +57,12 @@ class Apple(GameObject):
         """Устанавливает случайную позицию яблока."""
         self.position = (
             random.randrange(0, SCREEN_WIDTH, GRID_SIZE),
-            random.randrange(0, SCREEN_HEIGHT, GRID_SIZE)
+            random.randrange(0, SCREEN_HEIGHT, GRID_SIZE),
         )
 
     def draw(self):
         """Отрисовывает яблоко."""
-        rect = pygame.Rect(
-            self.position,
-            (GRID_SIZE, GRID_SIZE)
-        )
+        rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
 
 
@@ -79,9 +72,7 @@ class Snake(GameObject):
     def __init__(self):
         """Инициализирует начальное состояние змейки."""
         super().__init__(body_color=SNAKE_COLOR)
-        self.positions = [
-            (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        ]
+        self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
         self.length = 1
         self.direction = RIGHT
         self.next_direction = None
@@ -100,7 +91,7 @@ class Snake(GameObject):
 
         new_head = (
             (head_x + dx) % SCREEN_WIDTH,
-            (head_y + dy) % SCREEN_HEIGHT
+            (head_y + dy) % SCREEN_HEIGHT,
         )
 
         self.positions.insert(0, new_head)
@@ -115,19 +106,12 @@ class Snake(GameObject):
         if self.last_position is not None:
             last_rect = pygame.Rect(
                 self.last_position,
-                (GRID_SIZE, GRID_SIZE)
+                (GRID_SIZE, GRID_SIZE),
             )
-            pygame.draw.rect(
-                screen,
-                BOARD_BACKGROUND_COLOR,
-                last_rect
-            )
+            pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
         for position in self.positions:
-            rect = pygame.Rect(
-                position,
-                (GRID_SIZE, GRID_SIZE)
-            )
+            rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
 
     def get_head_position(self):
@@ -136,9 +120,7 @@ class Snake(GameObject):
 
     def reset(self):
         """Сбрасывает змейку в начальное состояние."""
-        self.positions = [
-            (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        ]
+        self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
         self.length = 1
         self.direction = RIGHT
         self.next_direction = None
