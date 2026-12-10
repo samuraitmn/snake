@@ -1,4 +1,5 @@
 import random
+
 import pygame
 
 
@@ -138,15 +139,12 @@ def handle_keys(game_object):
             if event.key == pygame.K_UP:
                 if game_object.direction != DOWN:
                     game_object.next_direction = UP
-
             elif event.key == pygame.K_DOWN:
                 if game_object.direction != UP:
                     game_object.next_direction = DOWN
-
             elif event.key == pygame.K_LEFT:
                 if game_object.direction != RIGHT:
                     game_object.next_direction = LEFT
-
             elif event.key == pygame.K_RIGHT:
                 if game_object.direction != LEFT:
                     game_object.next_direction = RIGHT
@@ -184,3 +182,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
